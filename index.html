@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice Clone Scam Detector — Usman Akbar 24MDBCS675</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --navy:#0a1628;--navy2:#0f2242;--card:#12294d;--card2:#16305a;
+    --teal:#14b8a6;--teal2:#2dd4bf;--text:#e8f1f8;--muted:#9db4cc;
+    --amber:#f59e0b;--red:#ef4444;--green:#22c55e;--line:#23406e;
+  }
+  body{font-family:"Segoe UI",system-ui,Arial,sans-serif;background:linear-gradient(160deg,var(--navy) 0%,#0c1d38 60%,#0a2a2e 100%);color:var(--text);min-height:100vh}
+  header{background:rgba(10,22,40,.92);border-bottom:2px solid var(--teal);padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .logo{display:flex;align-items:center;gap:14px}
+  .logo-icon{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--teal),#0e7490);display:flex;align-items:center;justify-content:center;font-size:26px}
+  h1{font-size:24px;letter-spacing:.3px}
+  h1 span{color:var(--teal2)}
+  .sub{color:var(--muted);font-size:13px;margin-top:2px}
+  .student{text-align:right;font-size:13px;color:var(--muted);line-height:1.6}
+  .student b{color:var(--text);font-size:15px}
+  main{max-width:1080px;margin:0 auto;padding:24px 18px 40px}
+  .honest{background:linear-gradient(90deg,#3a2a05,#2a2103);border:1.5px solid var(--amber);border-radius:14px;padding:16px 20px;margin-bottom:22px;display:flex;gap:14px;align-items:flex-start}
+  .honest .ic{font-size:26px}
+  .honest b{color:#fbbf24}
+  .honest p{font-size:14.5px;line-height:1.65;color:#fde9c0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+  .card h2{font-size:18px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+  .step{background:var(--teal);color:#04211d;font-weight:800;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+  .hint{color:var(--muted);font-size:13.5px;line-height:1.6;margin-bottom:16px}
+  .drop{border:2px dashed #2b5288;border-radius:14px;padding:26px 16px;text-align:center;cursor:pointer;transition:.2s;background:rgba(20,184,166,.04)}
+  .drop:hover,.drop.over{border-color:var(--teal);background:rgba(20,184,166,.10)}
+  .drop .big{font-size:34px}
+  .drop p{color:var(--muted);font-size:13.5px;margin-top:6px;line-height:1.6}
+  .drop b{color:var(--teal2)}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  button{border:none;cursor:pointer;font-family:inherit;font-weight:700;border-radius:10px;padding:11px 18px;font-size:14px;transition:.15s}
+  button:active{transform:scale(.98)}
+  .btn-teal{background:linear-gradient(135deg,var(--teal),#0d9488);color:#04211d}
+  .btn-teal:hover{filter:brightness(1.12)}
+  .btn-ghost{background:transparent;color:var(--teal2);border:1.5px solid var(--teal)}
+  .btn-red{background:linear-gradient(135deg,#f87171,#dc2626);color:#fff}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  #fileName{margin-top:12px;font-size:13.5px;color:var(--teal2);word-break:break-all}
+  audio{width:100%;margin-top:12px;display:none}
+  #wave{width:100%;height:130px;background:#081426;border:1px solid var(--line);border-radius:12px;margin-top:16px;display:none}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  @media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:#0b1e3a;border:1px solid var(--line);border-radius:12px;padding:13px 10px;text-align:center}
+  .stat .v{font-size:20px;font-weight:800;color:var(--teal2)}
+  .stat .l{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+  .note{font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:14px;background:rgba(20,184,166,.06);border-left:3px solid var(--teal);padding:10px 12px;border-radius:0 8px 8px 0}
+  .q{padding:13px 0;border-bottom:1px solid var(--line)}
+  .q:last-of-type{border-bottom:none}
+  .q p{font-size:14.5px;line-height:1.55;margin-bottom:9px}
+  .q p b{color:var(--teal2)}
+  .yn{display:flex;gap:8px}
+  .yn label{flex:1;text-align:center;padding:9px;border:1.5px solid var(--line);border-radius:9px;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--muted);transition:.15s}
+  .yn input{display:none}
+  .yn label:has(input:checked){background:rgba(20,184,166,.35);border-color:var(--teal2);box-shadow:inset 0 0 0 1px var(--teal2);color:var(--text)}
+  .riskbox{margin-top:18px;border-radius:14px;padding:18px;display:none;text-align:center;border:1.5px solid var(--line)}
+  .riskbox .score{font-size:44px;font-weight:900}
+  .riskbox .lvl{font-size:17px;font-weight:800;margin:4px 0 8px}
+  .bar{height:12px;background:#0b1e3a;border-radius:99px;overflow:hidden;margin:12px 0}
+  .bar div{height:100%;border-radius:99px;transition:width .5s}
+  .reasons{text-align:left;font-size:13.5px;line-height:1.9;color:var(--text)}
+  .reasons li{margin-left:18px}
+  .full{grid-column:1/-1}
+  .codeword-row{display:flex;gap:10px;flex-wrap:wrap}
+  input[type=text]{flex:1;min-width:200px;background:#0b1e3a;border:1.5px solid var(--line);border-radius:10px;color:var(--text);padding:12px 14px;font-size:15px;font-family:inherit}
+  input[type=text]:focus{outline:none;border-color:var(--teal)}
+  #savedWord{margin-top:14px;font-size:14.5px;display:none;background:rgba(34,197,94,.10);border:1px solid var(--green);border-radius:10px;padding:12px 14px;line-height:1.6}
+  .steps{counter-reset:s;list-style:none}
+  .steps li{counter-increment:s;padding:10px 0 10px 46px;position:relative;font-size:14.5px;line-height:1.65;border-bottom:1px solid var(--line)}
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:30px;height:30px;border-radius:50%;background:rgba(20,184,166,.15);border:1.5px solid var(--teal);color:var(--teal2);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .steps b{color:var(--teal2)}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;padding:22px;line-height:1.8}
+  .rec-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:6px;animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.2}}
+  #status{margin-top:12px;font-size:13.5px;color:var(--amber);min-height:18px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🎙️</div>
+    <div>
+      <h1>Voice Clone <span>Scam Detector</span></h1>
+      <div class="sub">Awaz ke warning signs pehchano — paisay bhejne se pehle ruko, check karo</div>
+    </div>
+  </div>
+  <div class="student">
+    <b>Usman Akbar</b><br>
+    Roll No: 24MDBCS675<br>
+    UET Mardan — Information Security
+  </div>
+</header>
+
+<main>
+
+  <div class="honest">
+    <div class="ic">⚠️</div>
+    <p><b>Sach pehle (Honest limit):</b> Ye app <b>nakli (AI-cloned) awaz sabit NAHI kar sakti</b> aur na hi ye batati hai ke awaz asli hai ya nakli.
+    Koi bhi website sirf voice note sun kar 100% sach nahi bata sakti. Ye app sirf do kaam karti hai:
+    (1) awaz ki <b>asli measurements</b> dikhati hai (duration, pitch, khamoshi waghera), aur
+    (2) aap ko <b>scam ke warning signs</b> check karna sikhati hai. Asli hifazat code word aur call-back se hoti hai — neeche dekhen.</p>
+  </div>
+
+  <div class="grid">
+
+    <!-- STEP 1 : AUDIO ANALYSIS -->
+    <section class="card">
+      <h2><span class="step">1</span> Voice note check karo (asli measurements)</h2>
+      <p class="hint">Shak wali voice note / call recording upload karo, ya microphone se record karo.
+      File aap ke browser se bahar <b>nahi</b> jati — sab analysis isi page mein hota hai, server par kuch upload nahi hota.</p>
+
+      <div class="drop" id="drop">
+        <div class="big">📁</div>
+        <p><b>Audio file yahan drop karo</b> ya click karke choose karo<br>
+        MP3, WAV, OGG, M4A, WebM — jo browser decode kar sake</p>
+      </div>
+      <input type="file" id="fileInput" accept="audio/*" hidden>
+      <div id="fileName"></div>
+      <audio id="player" controls></audio>
+
+      <div class="btnrow">
+        <button class="btn-red" id="recBtn">● Microphone se record karo</button>
+        <button class="btn-ghost" id="demoBtn">▶ Demo test awaz chalao</button>
+      </div>
+      <div id="status"></div>
+
+      <canvas id="wave" width="900" height="260"></canvas>
+
+      <div class="stats" id="stats" style="display:none">
+        <div class="stat"><div class="v" id="sDur">–</div><div class="l">Duration<br>(seconds)</div></div>
+        <div class="stat"><div class="v" id="sPitch">–</div><div class="l">Average pitch<br>(Hz, andaza)</div></div>
+        <div class="stat"><div class="v" id="sSilence">–</div><div class="l">Khamoshi (silence)<br>ka hissa %</div></div>
+        <div class="stat"><div class="v" id="sVolVar">–</div><div class="l">Volume variation<br>(utaar-chadhao)</div></div>
+        <div class="stat"><div class="v" id="sPeak">–</div><div class="l">Sab se unchi<br>volume (peak)</div></div>
+        <div class="stat"><div class="v" id="sVoiced">–</div><div class="l">Bolne wale<br>hisse %</div></div>
+      </div>
+
+      <div class="note" id="analysisNote" style="display:none"></div>
+      <div class="note">
+        <b>Ye numbers kya batate hain?</b> Pitch aam tor par mard ki awaz mein ~85–180 Hz aur aurat ki awaz mein ~165–255 Hz hota hai.
+        Bohat zyada barabar volume, bilkul khamoshi na hona, ya ajeeb pitch <b>shak ki wajah</b> ho sakta hai —
+        lekin ye <b>saboot nahi</b> hai. Asli awaz mein bhi ye ho sakta hai, aur achi cloned awaz mein ye sab normal bhi lag sakta hai.
+      </div>
+    </section>
+
+    <!-- STEP 2 : CHECKLIST -->
+    <section class="card">
+      <h2><span class="step">2</span> Scam checklist — sawalon ke jawab do</h2>
+      <p class="hint">Call / voice note ko yaad karke har sawal ka jawab do. Ye sawal asal scam ki pehchan hain —
+      technology se zyada ye kaam karte hain.</p>
+
+      <form id="checklist">
+        <div class="q"><p><b>Q1.</b> Kya us ne <b>paisay maange</b> (transfer, recharge, gift card, fees)?</p>
+          <div class="yn"><label><input type="radio" name="money" value="yes">Haan</label>
+          <label><input type="radio" name="money" value="no">Nahi</label></div></div>
+
+        <div class="q"><p><b>Q2.</b> Kya <b>jaldi / urgency</b> thi? ("abhi bhejo, warna masla ho jayega")</p>
+          <div class="yn"><label><input type="radio" name="urgency" value="yes">Haan</label>
+          <label><input type="radio" name="urgency" value="no">Nahi</label></div></div>
+
+        <div class="q"><p><b>Q3.</b> Kya number <b>unknown / naya</b> tha (saved number nahi tha)?</p>
+          <div class="yn"><label><input type="radio" name="unknown" value="yes">Haan</label>
+          <label><input type="radio" name="unknown" value="no">Nahi</label></div></div>
+
+        <div class="q"><p><b>Q4.</b> Kya us ne family ka <b>code word NAHI bola</b> (ya aap ne poocha hi nahi)?</p>
+          <div class="yn"><label><input type="radio" name="nocode" value="yes">Haan, nahi bola</label>
+          <label><input type="radio" name="nocode" value="no">Code word bola tha</label></div></div>
+
+        <div class="q"><p><b>Q5.</b> Kya us ne <b>secrecy</b> kaha? ("kisi ko mat batana, chup chaap bhejo")</p>
+          <div class="yn"><label><input type="radio" name="secrecy" value="yes">Haan</label>
+          <label><input type="radio" name="secrecy" value="no">Nahi</label></div></div>
+      </form>
+
+      <div class="btnrow">
+        <button class="btn-teal" id="scoreBtn">Risk score dekho</button>
+        <button class="btn-ghost" id="resetBtn">Reset</button>
+      </div>
+
+      <div class="riskbox" id="riskBox">
+        <div class="score" id="riskScore">0</div>
+        <div class="lvl" id="riskLevel"></div>
+        <div class="bar"><div id="riskBar"></div></div>
+        <ul class="reasons" id="riskReasons"></ul>
+        <div class="note" style="text-align:left">
+          Ye score sirf <b>warning signs</b> gin kar banta hai — ye is baat ka saboot nahi ke awaz nakli thi ya asli.
+          Score kam ho tab bhi paisay bhejne se pehle code word aur call-back zaroor karo.
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 : CODE WORD -->
+    <section class="card full">
+      <h2><span class="step">3</span> Family code word banao — sab se mazboot hifazat</h2>
+      <p class="hint">Ghar walon ke saath ek khufiya lafz tay kar lo, maslan <i>"neela parinda"</i> ya koi aisi baat jo sirf ghar wale jante hon.
+      Jab bhi koi call par paisay maange — chahe awaz bilkul bhai/behen jaisi lage — pehle code word poocho.
+      <b>Code word na bole to paisay bilkul na bhejo</b>, aur us banday ke asal saved number par khud call karke confirm karo.
+      Code word yahan sirf aap ke browser (localStorage) mein save hota hai, kahin upload nahi hota.</p>
+
+      <div class="codeword-row">
+        <input type="text" id="codeInput" placeholder="Apna family code word likho (maslan: neela parinda)" maxlength="60">
+        <button class="btn-teal" id="saveCodeBtn">Save karo</button>
+        <button class="btn-ghost" id="showCodeBtn">Dikhao / Chhupao</button>
+        <button class="btn-ghost" id="delCodeBtn">Delete</button>
+      </div>
+      <div id="savedWord"></div>
+
+      <div class="note">
+        <b>Code word achha kaisa hota hai?</b> Aisa lafz jo Facebook/Instagram par kabhi na likha ho, janam din ya sheher ka naam na ho,
+        aur ghar ke har banday ko yaad rahe. Har kuch maheenay baad badal lo. Code word kisi ko message mein mat bhejo — aamne saamne batao.
+      </div>
+    </section>
+
+    <!-- WHAT TO DO -->
+    <section class="card full">
+      <h2>🚨 Shak wali call aaye to kya karen?</h2>
+      <ol class="steps">
+        <li><b>Ruko.</b> Jaldi hi scam ki sab se bari chaal hai. Phone rakh do, saans lo.</li>
+        <li><b>Code word poocho.</b> "Pehle hamara code word batao." Na bole ya taal matol kare to samajh jao khatra hai.</li>
+        <li><b>Khud call-back karo.</b> Us banday ke purane saved number par apni taraf se call karo aur poocho ke kya us ne waqai call ki thi.</li>
+        <li><b>Doosray ghar walay se confirm karo.</b> Kisi aur rishtedar ko call karke haal poocho.</li>
+        <li><b>Paisay tab bhejo</b> jab code word bhi sahi ho aur call-back par bhi confirm ho jaye. Warna bilkul nahi.</li>
+        <li><b>Report karo.</b> Number block karo, aur Pakistan mein PTA / FIA Cyber Crime (complaint.fia.gov.pk) par report kar sakte ho.</li>
+      </ol>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  Voice Clone Scam Detector — Information Security Semester Project<br>
+  Usman Akbar (24MDBCS675), UET Mardan · GitHub Pages par hosted web app · Koi data browser se bahar nahi jata<br>
+  ⚠️ Ye app nakli awaz sabit NAHI kar sakti — sirf warning signs sikhati hai.
+</footer>
+
+<script>
+"use strict";
+/* ================= CORE START (pure logic, tested by tests/test.js) ================= */
+
+// Ek chhote hisse (frame) ki pitch autocorrelation se andaza lagana.
+// Awaz ki lehar apne aap se kitni milti hai, ye dekh kar period nikalta hai.
+function estimatePitch(frame, sampleRate) {
+  var minLag = Math.floor(sampleRate / 400);   // 400 Hz se unchi pitch nahi dhundte
+  var maxLag = Math.floor(sampleRate / 70);    // 70 Hz se neechi pitch nahi dhundte
+  if (frame.length <= maxLag) return 0;
+  var corrs = [], bestCorr = 0;
+  for (var lag = minLag; lag <= maxLag; lag++) {
+    var corr = 0, energy = 0;
+    for (var i = 0; i + lag < frame.length; i++) {
+      corr += frame[i] * frame[i + lag];
+      energy += frame[i] * frame[i];
+    }
+    if (energy === 0) return 0;
+    corr = corr / energy;               // normalize: 1 = bilkul milti hui lehar
+    corrs.push(corr);
+    if (corr > bestCorr) bestCorr = corr;
+  }
+  if (bestCorr < 0.5) return 0;         // wazeh pitch nahi mili
+  // Sab se chhota lag chuno jo best ke qareeb ho — warna 220 Hz ki lehar
+  // 73 Hz (3 guna period) par bhi utni hi milti hai, jo ghalat pitch hai.
+  for (var j = 1; j < corrs.length - 1; j++) {
+    var isPeak = corrs[j] >= corrs[j - 1] && corrs[j] >= corrs[j + 1];
+    if (isPeak && corrs[j] >= 0.9 * bestCorr) return sampleRate / (minLag + j);
+  }
+  return 0;
+}
+
+// Poori awaz ki measurements. samples = Float32Array (-1..1), sampleRate = Hz
+function analyzeSamples(samples, sampleRate) {
+  var duration = samples.length / sampleRate;
+  var frameSize = Math.floor(sampleRate * 0.02);        // 20 ms ke hisse
+  var frames = Math.floor(samples.length / frameSize);
+  var peak = 0, sumSq = 0;
+  for (var i = 0; i < samples.length; i++) {
+    var a = Math.abs(samples[i]);
+    if (a > peak) peak = a;
+    sumSq += samples[i] * samples[i];
+  }
+  var rms = Math.sqrt(sumSq / Math.max(1, samples.length));
+
+  var silentFrames = 0, frameRmsList = [];
+  for (var f = 0; f < frames; f++) {
+    var s = 0;
+    for (var j = 0; j < frameSize; j++) {
+      var v = samples[f * frameSize + j];
+      s += v * v;
+    }
+    var fr = Math.sqrt(s / frameSize);
+    frameRmsList.push(fr);
+    if (fr < 0.01) silentFrames++;                       // bohat halki = khamoshi
+  }
+  var silenceRatio = frames ? silentFrames / frames : 0;
+
+  // Volume variation: frame volumes kitne phailay hue hain (stdDev / mean)
+  var mean = 0;
+  frameRmsList.forEach(function (x) { mean += x; });
+  mean = frameRmsList.length ? mean / frameRmsList.length : 0;
+  var variance = 0;
+  frameRmsList.forEach(function (x) { variance += (x - mean) * (x - mean); });
+  variance = frameRmsList.length ? variance / frameRmsList.length : 0;
+  var volumeVariation = mean > 0 ? Math.sqrt(variance) / mean : 0;
+
+  // Pitch: bolne wale hisson mein se zyada se zyada 60 frames check karo
+  var pitches = [], voicedFrames = 0, checked = 0;
+  var pitchFrame = 2048;
+  var step = Math.max(pitchFrame, Math.floor(samples.length / 60));
+  for (var start = 0; start + pitchFrame <= samples.length && checked < 60; start += step) {
+    var frame = samples.subarray ? samples.subarray(start, start + pitchFrame)
+                                 : samples.slice(start, start + pitchFrame);
+    var e = 0;
+    for (var k = 0; k < frame.length; k++) e += frame[k] * frame[k];
+    if (Math.sqrt(e / frame.length) < 0.01) continue;    // khamosh hissa skip
+    checked++;
+    var p = estimatePitch(frame, sampleRate);
+    if (p > 0) { pitches.push(p); voicedFrames++; }
+  }
+  var avgPitch = 0;
+  if (pitches.length) {
+    var sorted = pitches.slice().sort(function (x, y) { return x - y; });
+    avgPitch = sorted[Math.floor(sorted.length / 2)];    // median (zyada stable)
+  }
+
+  return {
+    duration: duration,
+    peak: peak,
+    rms: rms,
+    silenceRatio: silenceRatio,
+    volumeVariation: volumeVariation,
+    avgPitch: avgPitch,
+    voicedRatio: checked ? voicedFrames / checked : 0
+  };
+}
+
+// Checklist scoring: har warning sign ke number. Total 100.
+var CHECKLIST_WEIGHTS = { money: 30, urgency: 20, unknown: 15, nocode: 20, secrecy: 15 };
+var CHECKLIST_REASONS = {
+  money:   "Paisay maange gaye — scam ka sab se bara maqsad yahi hota hai (+30)",
+  urgency: "Jaldi / urgency thi — sochne ka waqt na dena scam ki chaal hai (+20)",
+  unknown: "Number unknown / naya tha — asal banday ka saved number nahi tha (+15)",
+  nocode:  "Family code word nahi bola gaya — pehchan confirm nahi hui (+20)",
+  secrecy: "Secrecy kaha gaya ('kisi ko mat batana') — ye chhupane ki nishani hai (+15)"
+};
+
+function scoreChecklist(answers) {
+  var score = 0, reasons = [];
+  for (var key in CHECKLIST_WEIGHTS) {
+    if (answers[key] === true) {
+      score += CHECKLIST_WEIGHTS[key];
+      reasons.push(CHECKLIST_REASONS[key]);
+    }
+  }
+  var level, color;
+  if (score >= 70)      { level = "🔴 BOHAT ZYADA KHATRA — paisay bilkul na bhejo"; color = "#ef4444"; }
+  else if (score >= 40) { level = "🟠 KHATRA HAI — pehle code word + call-back karo"; color = "#f59e0b"; }
+  else if (score >= 15) { level = "🟡 Thora shak hai — confirm kiye baghair paisay na bhejo"; color = "#eab308"; }
+  else                  { level = "🟢 Warning signs kam hain — phir bhi confirm karna achhi aadat hai"; color = "#22c55e"; }
+  return { score: score, level: level, color: color, reasons: reasons };
+}
+/* ================= CORE END ================= */
+
+/* ================= UI CODE ================= */
+var $ = function (id) { return document.getElementById(id); };
+var audioCtx = null;
+function getCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+
+function showStats(result, label) {
+  $("stats").style.display = "grid";
+  $("sDur").textContent = result.duration.toFixed(2);
+  $("sPitch").textContent = result.avgPitch ? Math.round(result.avgPitch) : "—";
+  $("sSilence").textContent = Math.round(result.silenceRatio * 100) + "%";
+  $("sVolVar").textContent = result.volumeVariation.toFixed(2);
+  $("sPeak").textContent = result.peak.toFixed(2);
+  $("sVoiced").textContent = Math.round(result.voicedRatio * 100) + "%";
+  var note = $("analysisNote");
+  note.style.display = "block";
+  var bits = ["<b>" + label + " ki measurements:</b> "];
+  bits.push("Duration " + result.duration.toFixed(2) + " second. ");
+  bits.push(result.avgPitch
+    ? "Average pitch takreeban " + Math.round(result.avgPitch) + " Hz. "
+    : "Wazeh pitch nahi mili (shor ya khamoshi zyada ho sakti hai). ");
+  bits.push("Khamoshi " + Math.round(result.silenceRatio * 100) + "% hisse mein hai. ");
+  if (result.silenceRatio < 0.02 && result.duration > 2)
+    bits.push("Bilkul khamoshi na hona ajeeb lag sakta hai — asli guftagu mein chhote waqfay hote hain. ");
+  if (result.volumeVariation < 0.25 && result.duration > 2)
+    bits.push("Volume bohat barabar hai — asli awaz mein aam tor par zyada utaar-chadhao hota hai. ");
+  bits.push("<b>Yaad rakhen: ye numbers saboot nahi hain.</b> Ye app nakli awaz sabit NAHI kar sakti. " +
+            "Neeche checklist bharo aur code word / call-back se confirm karo.");
+  note.innerHTML = bits.join("");
+}
+
+function drawWaveform(samples) {
+  var canvas = $("wave");
+  canvas.style.display = "block";
+  var ctx = canvas.getContext("2d");
+  var W = canvas.width, H = canvas.height;
+  ctx.fillStyle = "#081426"; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "#23406e"; ctx.beginPath();
+  ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke();
+  var perPixel = Math.floor(samples.length / W) || 1;
+  ctx.fillStyle = "#2dd4bf";
+  for (var x = 0; x < W; x++) {
+    var min = 1, max = -1;
+    for (var i = 0; i < perPixel; i++) {
+      var v = samples[x * perPixel + i] || 0;
+      if (v < min) min = v;
+      if (v > max) max = v;
+    }
+    var y1 = (1 - max) * H / 2, y2 = (1 - min) * H / 2;
+    ctx.fillRect(x, y1, 1, Math.max(1, y2 - y1));
+  }
+}
+
+function analyzeBuffer(buffer, label) {
+  // Sab channels ko mila kar ek (mono) bana lo
+  var len = buffer.length, mono = new Float32Array(len);
+  for (var ch = 0; ch < buffer.numberOfChannels; ch++) {
+    var data = buffer.getChannelData(ch);
+    for (var i = 0; i < len; i++) mono[i] += data[i] / buffer.numberOfChannels;
+  }
+  drawWaveform(mono);
+  showStats(analyzeSamples(mono, buffer.sampleRate), label);
+}
+
+function handleFile(file) {
+  if (!file) return;
+  $("fileName").textContent = "📄 " + file.name + " (" + (file.size / 1024).toFixed(1) + " KB)";
+  var player = $("player");
+  player.src = URL.createObjectURL(file);
+  player.style.display = "block";
+  $("status").textContent = "Analysis ho raha hai…";
+  file.arrayBuffer().then(function (buf) {
+    return getCtx().decodeAudioData(buf);
+  }).then(function (decoded) {
+    $("status").textContent = "";
+    analyzeBuffer(decoded, "Is voice note");
+  }).catch(function () {
+    $("status").textContent = "⚠️ Ye file browser decode nahi kar saka. WAV / MP3 / OGG try karo.";
+  });
+}
+
+var drop = $("drop"), fileInput = $("fileInput");
+drop.addEventListener("click", function () { fileInput.click(); });
+fileInput.addEventListener("change", function () { handleFile(fileInput.files[0]); });
+["dragover", "dragenter"].forEach(function (ev) {
+  drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); });
+});
+["dragleave", "drop"].forEach(function (ev) {
+  drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); });
+});
+drop.addEventListener("drop", function (e) { handleFile(e.dataTransfer.files[0]); });
+
+/* --- Microphone recording (browser ijazat de to) --- */
+var mediaRecorder = null, recChunks = [], recording = false;
+$("recBtn").addEventListener("click", function () {
+  if (recording) { mediaRecorder.stop(); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    $("status").textContent = "⚠️ Is browser mein microphone recording available nahi. File upload karo.";
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+    mediaRecorder = new MediaRecorder(stream);
+    recChunks = [];
+    mediaRecorder.ondataavailable = function (e) { recChunks.push(e.data); };
+    mediaRecorder.onstop = function () {
+      recording = false;
+      stream.getTracks().forEach(function (t) { t.stop(); });
+      $("recBtn").innerHTML = "● Microphone se record karo";
+      var blob = new Blob(recChunks, { type: mediaRecorder.mimeType });
+      handleFile(new File([blob], "meri-recording.webm", { type: blob.type }));
+    };
+    mediaRecorder.start();
+    recording = true;
+    $("recBtn").innerHTML = '<span class="rec-dot"></span>Recording… rokne ke liye click karo';
+    $("status").textContent = "Bolna shuru karo, phir rokne ke liye dobara click karo.";
+  }).catch(function () {
+    $("status").textContent = "⚠️ Microphone ki ijazat nahi mili. Browser settings mein allow karo, ya file upload karo.";
+  });
+});
+
+/* --- Demo test awaz: computer se bani hui lehar (asli insani awaz nahi) --- */
+function makeDemoBuffer() {
+  var ctx = getCtx();
+  var sr = ctx.sampleRate, dur = 3.2;
+  var buffer = ctx.createBuffer(1, Math.floor(sr * dur), sr);
+  var d = buffer.getChannelData(0);
+  var phase = 0;
+  for (var i = 0; i < d.length; i++) {
+    var t = i / sr;
+    // 0.4s khamoshi, phir bolna, beech mein waqfa — asli guftagu jaisa pattern
+    var speaking = (t > 0.4 && t < 1.6) || (t > 1.9 && t < 3.0);
+    var f0 = 130 + 25 * Math.sin(2 * Math.PI * 0.7 * t);      // pitch upar-neeche
+    phase += 2 * Math.PI * f0 / sr;   // phase jama karna zaroori hai, warna pitch bigad jati hai
+    if (!speaking) { d[i] = 0; continue; }
+    var env = 0.55 + 0.35 * Math.sin(2 * Math.PI * 2.3 * t);  // volume utaar-chadhao
+    d[i] = env * (0.7 * Math.sin(phase)
+                + 0.25 * Math.sin(2 * phase)
+                + 0.1 * Math.sin(3 * phase));
+  }
+  return buffer;
+}
+$("demoBtn").addEventListener("click", function () {
+  var ctx = getCtx();
+  var buffer = makeDemoBuffer();
+  var src = ctx.createBufferSource();
+  src.buffer = buffer; src.connect(ctx.destination); src.start();
+  $("fileName").textContent = "▶ Demo test awaz (computer ki bani hui lehar — asli insani awaz nahi)";
+  analyzeBuffer(buffer, "Demo awaz");
+});
+
+/* --- Checklist scoring --- */
+function readChecklist() {
+  var names = ["money", "urgency", "unknown", "nocode", "secrecy"];
+  var answers = {}, missing = [];
+  names.forEach(function (n) {
+    var sel = document.querySelector('input[name="' + n + '"]:checked');
+    if (!sel) missing.push(n);
+    else answers[n] = (sel.value === "yes");
+  });
+  return { answers: answers, missing: missing };
+}
+function showRisk(result) {
+  var box = $("riskBox");
+  box.style.display = "block";
+  box.style.borderColor = result.color;
+  $("riskScore").textContent = result.score + " / 100";
+  $("riskScore").style.color = result.color;
+  $("riskLevel").textContent = result.level;
+  $("riskLevel").style.color = result.color;
+  var bar = $("riskBar");
+  bar.style.width = result.score + "%";
+  bar.style.background = result.color;
+  $("riskReasons").innerHTML = result.reasons.length
+    ? result.reasons.map(function (r) { return "<li>" + r + "</li>"; }).join("")
+    : "<li>Koi warning sign select nahi hua.</li>";
+}
+$("scoreBtn").addEventListener("click", function () {
+  var r = readChecklist();
+  if (r.missing.length) {
+    alert("Pehle tamam 5 sawalon ke jawab do. (" + r.missing.length + " sawal baqi hain)");
+    return;
+  }
+  showRisk(scoreChecklist(r.answers));
+});
+$("resetBtn").addEventListener("click", function () {
+  $("checklist").reset();
+  $("riskBox").style.display = "none";
+});
+
+/* --- Family code word (sirf localStorage, kahin upload nahi) --- */
+var CODE_KEY = "voiceScamCheckerCodeWord";
+var codeVisible = false;
+function refreshSavedWord() {
+  var saved = localStorage.getItem(CODE_KEY);
+  var box = $("savedWord");
+  if (saved) {
+    box.style.display = "block";
+    box.innerHTML = "✅ Family code word save hai: <b>" +
+      (codeVisible ? saved.replace(/</g, "&lt;") : "••••••••") +
+      "</b><br>Shak wali call par pehle ye lafz poocho. Na bole to paisay bilkul na bhejo.";
+  } else {
+    box.style.display = "none";
+  }
+}
+$("saveCodeBtn").addEventListener("click", function () {
+  var v = $("codeInput").value.trim();
+  if (v.length < 3) { alert("Code word kam az kam 3 haroof ka rakho."); return; }
+  localStorage.setItem(CODE_KEY, v);
+  $("codeInput").value = "";
+  codeVisible = false;
+  refreshSavedWord();
+  alert("Code word save ho gaya (sirf is browser mein). Ghar walon ko aamne saamne bata do.");
+});
+$("showCodeBtn").addEventListener("click", function () {
+  codeVisible = !codeVisible; refreshSavedWord();
+});
+$("delCodeBtn").addEventListener("click", function () {
+  localStorage.removeItem(CODE_KEY); refreshSavedWord();
+});
+refreshSavedWord();
+
+/* --- Screenshot/demo mode: ?demo=1 par demo awaz + sample checklist khud chal jata hai --- */
+if (new URLSearchParams(location.search).get("demo") === "1") {
+  window.addEventListener("load", function () {
+    $("fileName").textContent = "▶ Demo test awaz (computer ki bani hui lehar — asli insani awaz nahi)";
+    analyzeBuffer(makeDemoBuffer(), "Demo awaz");
+    var sample = { money: "yes", urgency: "yes", unknown: "yes", nocode: "yes", secrecy: "no" };
+    for (var k in sample)
+      document.querySelector('input[name="' + k + '"][value="' + sample[k] + '"]').checked = true;
+    showRisk(scoreChecklist({ money: true, urgency: true, unknown: true, nocode: true, secrecy: false }));
+  });
+}
+</script>
+</body>
+</html>
